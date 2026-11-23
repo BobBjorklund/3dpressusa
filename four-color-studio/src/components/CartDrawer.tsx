@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useCart } from "@/context/CartContext";
 import { calculateCart } from "@/lib/storefront/pricing";
 import { coverPrice } from "@/lib/storefront/pricing-config";
@@ -9,8 +8,6 @@ import { estimateShippingCents, FREE_SHIPPING_THRESHOLD } from "@/lib/storefront
 import { CartIcon } from "@/components/icons";
 import QuantityStepper from "@/components/QuantityStepper";
 import BuyButton from "./BuyButton";
-
-const ThreeMFStatic = dynamic(() => import("./ThreeMFStatic"), { ssr: false });
 
 export default function CartDrawer() {
   const { entries, cartItems, isOpen, closeCart, removeItem, updateQty, itemCount, subtotal, capCount } = useCart();
@@ -79,14 +76,13 @@ export default function CartDrawer() {
                     className="rounded-sm border border-brushed-aluminum/25 bg-steel-panel p-4"
                   >
                     <div className="flex items-start gap-3">
-                      {/* Thumbnail — SVG preview for color-configured items, 3MF otherwise */}
+                      {/* Thumbnail — static hero photo */}
                       <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-sm border border-brushed-aluminum/25 bg-white">
-                        <ThreeMFStatic
-                          url={`/items/${entry.slug}.3mf`}
-                          className="h-full w-full"
-                          layerColors={entry.colorHexes
-                            ? { placard: entry.colorHexes[1], bg: entry.colorHexes[1], logo: entry.colorHexes[0] }
-                            : undefined}
+                        <img
+                          src={`/items/${entry.slug}-hero.png`}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/items/placeholder.png"; }}
                         />
                       </div>
 

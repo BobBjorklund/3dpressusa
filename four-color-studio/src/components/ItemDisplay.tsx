@@ -1,10 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import dynamic from "next/dynamic";
-
-const ThreeMFStatic = dynamic(() => import("./ThreeMFStatic"), { ssr: false });
-
 export default function ItemDisplay({
   slug,
   alt,
@@ -14,20 +9,6 @@ export default function ItemDisplay({
   alt: string;
   heroOverride?: string | null;
 }) {
-  const [failed, setFailed] = useState(false);
-
-  if (!failed) {
-    return (
-      <div className="absolute inset-0">
-        <ThreeMFStatic
-          url={`/items/${slug}.3mf`}
-          className="h-full w-full"
-          onError={() => setFailed(true)}
-        />
-      </div>
-    );
-  }
-
   return (
     <img
       src={heroOverride ?? `/items/${slug}-hero.png`}

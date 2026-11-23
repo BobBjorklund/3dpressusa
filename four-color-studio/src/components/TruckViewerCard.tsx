@@ -30,13 +30,6 @@ export default function TruckViewerCard({
       <div className="absolute inset-0 bg-white/10" />
       <div className="relative aspect-square">
         <ItemDisplay slug={slug} alt={alt} heroOverride={heroOverride} />
-        {isItem && (
-          <div className="pointer-events-none absolute bottom-3 left-1/2 w-[90%] -translate-x-1/2">
-            <div className="rounded-sm border border-brushed-aluminum/30 bg-gunmetal/90 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-brushed-aluminum">
-              3D render above shows exact colors
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

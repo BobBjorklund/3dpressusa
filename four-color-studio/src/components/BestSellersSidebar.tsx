@@ -12,8 +12,7 @@ export type BestSellerItem = {
 };
 
 // Full-height fixed panel — uses the same static hero PNG as ItemCard.
-// Only a handful of items ever show up here, so a plain <Image> is plenty;
-// no need to fetch/unzip/render the live .3mf just for a thumbnail.
+// Only a handful of items ever show up here, so a plain <Image> is plenty.
 // Links straight to the real item detail page at /collections/[slug]/[item-slug].
 // Collapsible: it's a fixed overlay, not part of page flow, so on real-world
 // viewport widths it can sit on top of content the visitor actually wants.
