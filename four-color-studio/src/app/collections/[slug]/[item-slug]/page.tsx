@@ -12,7 +12,6 @@ import EyebrowBadge from "@/components/EyebrowBadge";
 import FixedPageBackground from "@/components/FixedPageBackground";
 import PricingTierCards from "@/components/PricingTierCards";
 import TruckViewerCard from "@/components/TruckViewerCard";
-import { needsPixelationDisclaimer, PIXELATION_DISCLAIMER_TEXT } from "@/lib/storefront/pixelation-disclaimer";
 
 export default async function ItemPage({
   params,
@@ -57,12 +56,6 @@ export default async function ItemPage({
                 <p className="mt-3 text-lg leading-7 text-brushed-aluminum">{item.description}</p>
               )}
             </div>
-
-            {needsPixelationDisclaimer(item.slug) && (
-              <div className="rounded-sm border border-hazard-yellow/30 bg-hazard-yellow/10 px-4 py-3 text-sm font-semibold leading-snug text-hazard-yellow">
-                {PIXELATION_DISCLAIMER_TEXT}
-              </div>
-            )}
 
             <PricingTierCards
               tiers={tiers.map((t) => {
