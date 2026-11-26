@@ -45,7 +45,7 @@ function splitBranch(slug: string): { branch: string; label: string } {
 const STANDARD_TILE_ORDER = [
   "male", "female", "thin-line", "trad-logo",
   "camo-rwb", "camo-trad", "camo-snow", "camo-urban",
-  "honor-fallen", "parent", "support", "stand-with", "battle-tested",
+  "honor-fallen", "parent", "support", "battle-tested",
 ];
 
 function tileRank(slug: string, branch: string): number {
