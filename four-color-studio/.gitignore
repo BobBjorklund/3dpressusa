@@ -44,3 +44,6 @@ next-env.d.ts
 /factory/
 .vercel
 .env*
+
+# Placard 3MF sources: generated locally, never deployed
+/public/items/*.3mf
