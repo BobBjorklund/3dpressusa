@@ -168,6 +168,13 @@ export default function NavBar({
             Pet Coasters
           </Link>
 
+          <Link
+            href="/fundraiser"
+            className="ml-1 rounded-sm border border-federal-blue/60 bg-federal-blue/15 px-4 py-2 font-display text-sm uppercase tracking-wide text-white transition hover:bg-federal-blue/30"
+          >
+            Team Fundraisers
+          </Link>
+
           <CartButton onClick={openCart} itemCount={itemCount} className="ml-1" />
         </nav>
 
@@ -201,10 +208,17 @@ export default function NavBar({
       {/* Mobile menu — animated slide */}
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="border-t border-brushed-aluminum/20 bg-gunmetal px-6 pb-6 pt-4">
+          <Link
+            href="/fundraiser"
+            onClick={() => setOpen(false)}
+            className="mb-4 block rounded-sm border border-federal-blue/60 bg-federal-blue/15 px-3 py-3 text-center font-display text-sm uppercase tracking-wide text-white transition hover:bg-federal-blue/30"
+          >
+            Team Fundraisers
+          </Link>
           {saleCollections.length > 0 && (
             <>
               <div className="mb-1 px-2 font-mono text-[10px] uppercase tracking-[0.25em] text-hazard-yellow">

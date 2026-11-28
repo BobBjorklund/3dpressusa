@@ -85,6 +85,22 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Fundraiser call to action */}
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-md border border-federal-blue/40 bg-federal-blue/10 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="font-display text-xl uppercase tracking-wide text-white">Raise money in your team colors</div>
+            <p className="mt-1 text-sm text-brushed-aluminum">
+              Team logo gear for local sports teams and school groups. We handle payments, printing, and shipping.
+            </p>
+          </div>
+          <Link
+            href="/fundraiser"
+            className="flex-shrink-0 rounded-sm bg-plate-red px-6 py-3 font-display text-sm uppercase tracking-wide text-white transition hover:bg-plate-red/85"
+          >
+            Start a fundraiser
+          </Link>
+        </div>
+
         <div className="mt-10 flex flex-col gap-1 border-t border-brushed-aluminum/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-brushed-aluminum/70">
             &copy; {new Date().getFullYear()} 3DPress USA. All rights reserved.
