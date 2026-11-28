@@ -13,7 +13,7 @@ export default function PrivacyPage() {
           Legal
         </div>
         <h1 className="font-display text-4xl uppercase tracking-tight">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-brushed-aluminum/60">Last updated: April 14, 2026</p>
+        <p className="mt-2 text-sm text-brushed-aluminum/60">Last updated: August 22, 2026</p>
 
         <div className="mt-10 space-y-10 text-brushed-aluminum leading-7">
 
@@ -41,6 +41,14 @@ export default function PrivacyPage() {
               Your card number, CVV, and billing details go straight to Stripe and never touch
               our servers.
             </p>
+            <p className="mt-3">
+              If you use our <strong className="text-white">pet coasters</strong> design tool, we
+              also collect the photo you upload, along with your email and any design notes you
+              give us. That photo is stored with{" "}
+              <a href="https://vercel.com/legal/privacy-policy" className="text-federal-blue underline underline-offset-2 hover:text-white" target="_blank" rel="noopener noreferrer">Vercel</a>{" "}
+              (our hosting provider) so we can review it and send back design options - it&apos;s
+              used only to build your coaster set, never anything else.
+            </p>
           </section>
 
           <section>
@@ -49,6 +57,7 @@ export default function PrivacyPage() {
               <li>To fulfill and ship your order</li>
               <li>To send you an order confirmation email via Brevo</li>
               <li>To contact you if there&apos;s a problem with your order</li>
+              <li>To design and send back pet coaster proposals, if you use that tool</li>
             </ul>
             <p className="mt-3">
               That&apos;s it. We don&apos;t use your information for advertising, we don&apos;t

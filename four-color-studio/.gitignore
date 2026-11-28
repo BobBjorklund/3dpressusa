@@ -47,3 +47,4 @@ next-env.d.ts
 
 # Placard 3MF sources: generated locally, never deployed
 /public/items/*.3mf
+/public/items/*.stl
