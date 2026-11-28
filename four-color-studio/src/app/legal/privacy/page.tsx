@@ -13,7 +13,7 @@ export default function PrivacyPage() {
           Legal
         </div>
         <h1 className="font-display text-4xl uppercase tracking-tight">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-brushed-aluminum/60">Last updated: August 22, 2026</p>
+        <p className="mt-2 text-sm text-brushed-aluminum/60">Last updated: November 27, 2026</p>
 
         <div className="mt-10 space-y-10 text-brushed-aluminum leading-7">
 
@@ -47,7 +47,8 @@ export default function PrivacyPage() {
               give us. That photo is stored with{" "}
               <a href="https://vercel.com/legal/privacy-policy" className="text-federal-blue underline underline-offset-2 hover:text-white" target="_blank" rel="noopener noreferrer">Vercel</a>{" "}
               (our hosting provider) so we can review it and send back design options - it&apos;s
-              used only to build your coaster set, never anything else.
+              used only to build your coaster set, unless you give us permission to feature it
+              (see <a href="#feature-your-pet" className="text-federal-blue underline underline-offset-2 hover:text-white">Featuring your pet</a> below).
             </p>
           </section>
 
@@ -60,9 +61,29 @@ export default function PrivacyPage() {
               <li>To design and send back pet coaster proposals, if you use that tool</li>
             </ul>
             <p className="mt-3">
-              That&apos;s it. We don&apos;t use your information for advertising, we don&apos;t
+              That&apos;s it. We don&apos;t use your information for advertising (beyond featuring
+              a pet coaster you&apos;ve explicitly agreed to let us show), we don&apos;t
               add you to marketing lists, and we don&apos;t share it with third parties beyond
               what&apos;s necessary to ship your package (i.e., USPS gets your address).
+            </p>
+          </section>
+
+          <section id="feature-your-pet">
+            <h2 className="mb-3 font-display text-lg uppercase tracking-wide text-white">Featuring your pet</h2>
+            <p>
+              Now and then we may reach out to a pet coaster customer to ask permission to use
+              their coaster artwork and the photo it was based on in our marketing. If you say
+              yes, your coasters are on us - free, shipping included. These offers are made at
+              our discretion, and we never use your photo or artwork this way without your
+              explicit permission. You can say no, and you can change your mind later; just
+              email us and we&apos;ll stop using them in anything new.
+            </p>
+            <p className="mt-3">
+              Think your animal would make a great model and want some free coasters? Drop us a
+              line at{" "}
+              <a href="mailto:marketing@3dpressusa.com" className="text-federal-blue underline underline-offset-2 hover:text-white">
+                marketing@3dpressusa.com
+              </a>.
             </p>
           </section>
 
