@@ -54,6 +54,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { label: "Privacy Policy", href: "/legal/privacy" },
+                { label: "Cookies", href: "/legal/cookies" },
                 { label: "Returns & Refunds", href: "/legal/returns" },
                 { label: "Shipping Policy", href: "/legal/shipping" },
               ].map((l) => (

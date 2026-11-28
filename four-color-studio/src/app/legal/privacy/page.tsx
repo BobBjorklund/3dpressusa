@@ -116,9 +116,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-3 font-display text-lg uppercase tracking-wide text-white">Cookies</h2>
             <p>
-              We use only the cookies required for the site to function - specifically, your
-              shopping cart state and what Stripe needs to process checkout. We don&apos;t run
-              ad trackers, analytics pixels, or any third-party tracking scripts.
+              We store only what the site needs to work: your cart (in your browser&apos;s local
+              storage) and, on Stripe&apos;s own checkout page, what Stripe needs to process your
+              payment. We don&apos;t run ad trackers, analytics pixels, or any third-party
+              tracking scripts. The full list is on our{" "}
+              <Link href="/legal/cookies" className="text-federal-blue underline underline-offset-2 hover:text-white">Cookies</Link> page.
             </p>
           </section>
 

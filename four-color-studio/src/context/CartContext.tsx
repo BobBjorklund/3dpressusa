@@ -62,7 +62,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    } catch {
+      // storage blocked or full: the cart still works in memory for this visit, it just won't persist
+    }
   }, [entries, hydrated]);
 
   function addItem(entry: Omit<CartEntry, "id"> & { id?: string }) {
