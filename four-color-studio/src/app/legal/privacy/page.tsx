@@ -62,9 +62,35 @@ export default function PrivacyPage() {
             </ul>
             <p className="mt-3">
               That&apos;s it. We don&apos;t use your information for advertising (beyond featuring
-              a pet coaster you&apos;ve explicitly agreed to let us show), we don&apos;t
-              add you to marketing lists, and we don&apos;t share it with third parties beyond
-              what&apos;s necessary to ship your package (i.e., USPS gets your address).
+              a pet coaster you&apos;ve explicitly agreed to let us show), we only add you to a
+              marketing list if you ask us to (see below), and we don&apos;t share it with third
+              parties beyond what&apos;s necessary to ship your package (i.e., USPS gets your address).
+            </p>
+          </section>
+
+          <section id="seasonal-emails">
+            <h2 className="mb-3 font-display text-lg uppercase tracking-wide text-white">Seasonal drop emails</h2>
+            <p>
+              We only add you to a marketing list at your request. No discount code dangled to
+              pressure you into it, no pre-checked box, no &ldquo;we miss you&rdquo; guilt trips.
+            </p>
+            <p className="mt-3">
+              If you want a heads-up when seasonal faceplates drop - we want you to have them in
+              time to actually rock them during the season - just ask to be added by emailing{" "}
+              <a href="mailto:marketing@3dpressusa.com" className="text-federal-blue underline underline-offset-2 hover:text-white">
+                marketing@3dpressusa.com
+              </a>. You&apos;ll hear from us a handful of times a year: new holiday collections, and
+              &ldquo;order by this date to get it in time&rdquo; reminders. That&apos;s the whole list.
+              No texts, ever.
+            </p>
+            <p className="mt-3">
+              Opt out any time, however you like: click the unsubscribe link in any email, reply
+              &ldquo;stop,&rdquo; or send a carrier pigeon. (If one actually shows up, we&apos;ll
+              honor it. Why not.)
+            </p>
+            <p className="mt-3">
+              Order confirmations and shipping updates aren&apos;t marketing - you&apos;ll get those
+              for any order either way.
             </p>
           </section>
 
