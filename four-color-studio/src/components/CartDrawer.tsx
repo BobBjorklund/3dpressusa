@@ -7,6 +7,7 @@ import { coverPrice } from "@/lib/storefront/pricing-config";
 import { estimateShippingCents, FREE_SHIPPING_THRESHOLD } from "@/lib/storefront/shipping";
 import { CartIcon } from "@/components/icons";
 import QuantityStepper from "@/components/QuantityStepper";
+import ItemPhoto from "@/components/ItemPhoto";
 import BuyButton from "./BuyButton";
 
 export default function CartDrawer() {
@@ -77,13 +78,8 @@ export default function CartDrawer() {
                   >
                     <div className="flex items-start gap-3">
                       {/* Thumbnail — static hero photo */}
-                      <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-sm border border-brushed-aluminum/25 bg-white">
-                        <img
-                          src={`/items/${entry.slug}-hero.png`}
-                          alt=""
-                          className="h-full w-full object-cover"
-                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/items/placeholder.png"; }}
-                        />
+                      <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-sm border border-brushed-aluminum/25 bg-white">
+                        <ItemPhoto src={`/items/${entry.slug}-hero.png`} alt="" sizes="56px" className="object-cover" />
                       </div>
 
                       <div className="flex-1 min-w-0">

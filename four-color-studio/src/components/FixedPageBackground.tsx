@@ -1,3 +1,5 @@
+import SiteImage from "@/components/SiteImage";
+
 export default function FixedPageBackground({
   src,
   overlay = "bg-gunmetal/80",
@@ -7,7 +9,7 @@ export default function FixedPageBackground({
 }) {
   return (
     <div className="fixed inset-0 -z-10">
-      <img src={src} alt="" className="h-full w-full object-cover" />
+      <SiteImage src={src} alt="" fill sizes="100vw" className="object-cover" />
       <div className={`absolute inset-0 ${overlay}`} />
     </div>
   );

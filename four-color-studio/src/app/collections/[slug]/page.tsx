@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import SiteImage, { PRODUCT_QUALITY } from "@/components/SiteImage";
 import {
   getCollection,
   collectionCarouselBg,
@@ -74,9 +75,13 @@ export default async function CollectionPage({
             </div>
 
             <div className="hidden md:flex md:items-center md:justify-center">
-              <img
+              <SiteImage
                 src={collectionProductImg(collection)}
                 alt={collection.name}
+                width={1536}
+                height={1024}
+                sizes="340px"
+                quality={PRODUCT_QUALITY}
                 className="max-h-[220px] w-auto object-contain drop-shadow-[0_16px_40px_rgba(0,0,0,0.60)]"
               />
             </div>

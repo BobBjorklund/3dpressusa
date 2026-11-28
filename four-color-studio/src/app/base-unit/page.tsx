@@ -26,7 +26,7 @@ export default function BaseUnitPage() {
       <section className="mx-auto max-w-7xl px-6 py-10 md:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
 
-          <TruckViewerCard slug="base-unit" alt="Hitch cover base unit" variant="base-unit" />
+          <TruckViewerCard slug="base-unit" alt="Hitch cover base unit" />
 
           <div className="flex flex-col gap-6">
 

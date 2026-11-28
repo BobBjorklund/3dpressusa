@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatCapTierLine, formatCoasterLine } from "@/lib/storefront/pricing-config";
 import SpecPlate from "@/components/SpecPlate";
+import ItemPhoto from "@/components/ItemPhoto";
 
 type Item = {
   slug: string;
@@ -31,11 +32,11 @@ export default function ItemCard({
         {/* Plate margin above the photo so the top bolts sit on real plate, not the artwork */}
         <div className="px-3 pt-9">
           <div className="relative aspect-square overflow-hidden rounded-sm bg-steel-panel">
-            <img
+            <ItemPhoto
               src={imgSrc}
               alt={item.name}
-              loading="lazy"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.05]"
+              sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition duration-500 group-hover:scale-[1.05]"
             />
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SiteImage, { PRODUCT_QUALITY } from "@/components/SiteImage";
 import { useMemo, useState } from "react";
 
 export type CarouselSlide = {
@@ -24,10 +25,12 @@ function SlideCard({ slide }: { slide: CarouselSlide }) {
     <div className="group relative min-w-full overflow-hidden rounded-md border border-brushed-aluminum/25 bg-steel-panel">
       {hasBgImage ? (
         <>
-          <img
-            src={slide.backgroundImageUrl}
+          <SiteImage
+            src={slide.backgroundImageUrl!}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
+            fill
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            className="object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gunmetal/55" />
         </>
@@ -71,9 +74,13 @@ function SlideCard({ slide }: { slide: CarouselSlide }) {
 
         {hasProductImage && (
           <div className="flex items-center justify-center">
-            <img
-              src={slide.productImageUrl}
+            <SiteImage
+              src={slide.productImageUrl!}
               alt=""
+              width={1536}
+              height={1024}
+              sizes="360px"
+              quality={PRODUCT_QUALITY}
               className="max-h-[210px] w-auto object-contain md:max-h-[230px]"
             />
           </div>

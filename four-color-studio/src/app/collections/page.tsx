@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteImage, { PRODUCT_QUALITY } from "@/components/SiteImage";
 import {
   getCollections,
   collectionCarouselBg,
@@ -37,19 +38,25 @@ export default async function CollectionsPage() {
                 <SpecPlate className="overflow-hidden transition group-hover:border-brushed-aluminum/45">
                   {/* Background */}
                   <div className="absolute inset-0">
-                    <img
+                    <SiteImage
                       src={collectionCarouselBg(c)}
                       alt=""
-                      className="h-full w-full object-cover opacity-65 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-75"
+                      fill
+                      sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover opacity-65 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-75"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-gunmetal/80 via-gunmetal/55 to-gunmetal/10" />
                   </div>
 
                   {/* Product image top-right */}
                   <div className="relative flex justify-end px-7 pt-7">
-                    <img
+                    <SiteImage
                       src={collectionProductImg(c)}
                       alt=""
+                      width={1536}
+                      height={1024}
+                      sizes="200px"
+                      quality={PRODUCT_QUALITY}
                       className="h-28 w-auto object-contain transition duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
