@@ -58,6 +58,9 @@ export default function FundraiserLandingPage() {
             We print pendants, coasters, hitch covers, and mini helmets with your team logo in up to three team colors.
             Everything is made to order in East Windsor, NJ, for local sports teams and school groups.
           </p>
+          <p className="w-fit rounded-sm border border-hazard-yellow/40 bg-hazard-yellow/10 px-4 py-2 font-display text-base uppercase tracking-wide text-hazard-yellow">
+            Black is always included as a free fourth color
+          </p>
           <div className="flex flex-wrap items-center gap-3">
             <EmailButton />
             <span className="font-mono text-xs text-brushed-aluminum">designs@3dpressusa.com</span>
