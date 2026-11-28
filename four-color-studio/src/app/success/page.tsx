@@ -1,7 +1,17 @@
 import Link from "next/link";
 import SpecPlate from "@/components/SpecPlate";
+import { getPublicCampaign } from "@/lib/fundraiser/campaigns";
 
-export default function SuccessPage() {
+export default async function SuccessPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ fundraiser?: string }>;
+}) {
+  // Fundraiser checkouts return here with ?fundraiser=<slug> so supporters
+  // get a link back to the campaign page instead of the storefront.
+  const { fundraiser } = await searchParams;
+  const campaign = typeof fundraiser === "string" ? getPublicCampaign(fundraiser)?.pub ?? null : null;
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gunmetal px-6 text-center text-white">
       <SpecPlate accent="yellow" className="flex w-full max-w-md flex-col items-center gap-6 px-8 py-10">
@@ -20,10 +30,10 @@ export default function SuccessPage() {
 
         <div className="flex w-full flex-col gap-3">
           <Link
-            href="/collections"
+            href={campaign ? `/fundraiser/${campaign.slug}` : "/collections"}
             className="rounded-sm bg-plate-red px-6 py-3 font-display text-sm uppercase tracking-wide text-white transition hover:bg-plate-red/85"
           >
-            Keep Shopping
+            {campaign ? `Back to ${campaign.organization}` : "Keep Shopping"}
           </Link>
           <Link
             href="/"

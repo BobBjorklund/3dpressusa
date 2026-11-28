@@ -262,6 +262,12 @@ export default async function HomePage() {
               >
                 Put your pet on a coaster →
               </Link>
+              <Link
+                href="/fundraiser"
+                className="rounded-sm border border-federal-blue/50 bg-federal-blue/10 px-6 py-3 font-display text-sm uppercase tracking-wide text-federal-blue transition hover:bg-federal-blue/20"
+              >
+                Team fundraisers →
+              </Link>
               <div className="rounded-sm border border-plate-red/40 px-4 py-3 font-mono text-sm text-brushed-aluminum">
                 Any shape · Any design · Standard pricing
               </div>

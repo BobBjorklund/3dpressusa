@@ -5,6 +5,8 @@ import path from 'path';
 import { prisma } from '@/lib/prisma';
 import { brevoSend } from '@/lib/email';
 import { urlToThumbUrl } from '@/lib/image';
+import { getCampaign } from '@/lib/fundraiser/campaigns';
+import { META } from '@/lib/fundraiser/stripe-totals';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2026-03-25.dahlia' as any,
@@ -105,6 +107,24 @@ async function buildStickFamilyPng(encoded: string): Promise<Buffer | null> {
   }
 }
 
+// ─── Fundraiser orders ───────────────────────────────────────────────────────
+// Sessions from /api/fundraiser/checkout carry the campaign slug and the
+// supporter's delivery choice in metadata. Group orders have no shipping
+// address of their own: they ship with the team's group order to the
+// representative recorded privately in lib/fundraiser/campaigns.ts.
+type FundraiserInfo = { slug: string; organization: string; fulfillment: 'group' | 'direct' };
+
+function fundraiserInfo(session: Stripe.Checkout.Session): FundraiserInfo | null {
+  const meta = session.metadata ?? {};
+  const slug = meta[META.campaign];
+  if (!slug) return null;
+  return {
+    slug,
+    organization: getCampaign(slug)?.organization ?? slug,
+    fulfillment: meta[META.fulfillment] === 'direct' ? 'direct' : 'group',
+  };
+}
+
 // ─── Shared order-line HTML ───────────────────────────────────────────────────
 // Both the internal fulfillment email and the customer confirmation email
 // render the same "item / qty / total" rows, just with different table cell
@@ -182,7 +202,10 @@ async function createOrderRecord(session: Stripe.Checkout.Session, lineItems: St
   if (!customer?.email) return;
 
   const shipping = session.collected_information?.shipping_details;
-  const itemsSummary = lineItems.map((i) => `${i.quantity}x ${i.description}`).join(', ');
+  const fr = fundraiserInfo(session);
+  const itemsSummary =
+    (fr ? `[Fundraiser ${fr.slug} · ${fr.fulfillment === 'group' ? 'GROUP PICKUP' : 'SHIP TO BUYER'}] ` : '') +
+    lineItems.map((i) => `${i.quantity}x ${i.description}`).join(', ');
 
   try {
     await prisma.order.create({
@@ -222,6 +245,7 @@ async function sendFulfillmentEmail(session: Stripe.Checkout.Session, lineItems:
   });
 
   const petCoasterHtml = await buildPetCoasterHtml(meta);
+  const fr = fundraiserInfo(session);
 
   const html = `
     <div style="font-family:monospace;background:#0a0a0a;color:#e5e5e5;padding:32px;max-width:600px;">
@@ -249,13 +273,22 @@ async function sendFulfillmentEmail(session: Stripe.Checkout.Session, lineItems:
         </tr>
       </table>
 
+      ${fr ? `
+      <div style="background:#2a2410;border:1px solid #6b5a1e;border-radius:8px;padding:16px;margin-bottom:24px;">
+        <div style="color:#e8b93e;font-size:12px;margin-bottom:8px;">FUNDRAISER — ${fr.organization} (${fr.slug})</div>
+        <div>${fr.fulfillment === 'group'
+          ? 'GROUP PICKUP: add to the team group shipment. Representative address is in /admin/fundraisers.'
+          : 'SHIP TO BUYER: ship directly to the address below.'}</div>
+      </div>` : ''}
+
+      ${fr?.fulfillment === 'group' ? '' : `
       <div style="background:#1a1a1a;border-radius:8px;padding:16px;margin-bottom:24px;">
         <div style="color:#999;font-size:12px;margin-bottom:8px;">SHIP TO</div>
         <div>${shipping?.name ?? customer?.name ?? '—'}</div>
         <div>${addr?.line1 ?? ''}</div>
         ${addr?.line2 ? `<div>${addr.line2}</div>` : ''}
         <div>${addr?.city ?? ''}, ${addr?.state ?? ''} ${addr?.postal_code ?? ''}</div>
-      </div>
+      </div>`}
 
       <div style="background:#1a1a1a;border-radius:8px;padding:16px;margin-bottom:24px;">
         <div style="color:#999;font-size:12px;margin-bottom:8px;">CUSTOMER</div>
@@ -269,7 +302,7 @@ async function sendFulfillmentEmail(session: Stripe.Checkout.Session, lineItems:
 
   await brevoSend(
     'fulfillment@3dpressusa.com',
-    `New Order: ${lineItems.map((i) => i.description).join(', ')} — ${shipping?.name ?? customer?.name ?? 'Customer'}`,
+    `${fr ? `[Fundraiser ${fr.slug} · ${fr.fulfillment}] ` : ''}New Order: ${lineItems.map((i) => i.description).join(', ')} — ${shipping?.name ?? customer?.name ?? 'Customer'}`,
     html,
     sfAttachments,
   );
@@ -303,6 +336,31 @@ async function sendCustomerEmail(session: Stripe.Checkout.Session, lineItems: St
 
   const shippingCents = session.total_details?.amount_shipping ?? 0;
   const taxCents = session.total_details?.amount_tax ?? 0;
+  const fr = fundraiserInfo(session);
+
+  const heroText = fr
+    ? `Thanks for supporting ${fr.organization}! Your team gear is made to order, and we'll get it on the printer as soon as possible.`
+    : `Your order is in the queue. Every cap is printed to order right here in the USA —
+            no inventory, no overseas factories, no compromises. We'll get yours on the printer as soon as possible.`;
+
+  const shipToBlock = fr?.fulfillment === 'group'
+    ? `
+        <div style="background:#111;border:1px solid #222;border-radius:16px;padding:20px;margin-bottom:24px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#666;margin-bottom:12px;">Group Pickup · Free</div>
+          <div style="color:#999;line-height:1.6;">
+            Your order ships with the ${fr.organization} group order to the team representative, who will coordinate pickup with you.
+          </div>
+        </div>`
+    : `
+        <div style="background:#111;border:1px solid #222;border-radius:16px;padding:20px;margin-bottom:24px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#666;margin-bottom:12px;">${fr ? 'Ship to Me · Shipping To' : 'Shipping To'}</div>
+          <div style="color:#e5e5e5;line-height:1.8;">
+            <div style="font-weight:600;">${shipping?.name ?? customer.name ?? ''}</div>
+            <div style="color:#999;">${addr?.line1 ?? ''}</div>
+            ${addr?.line2 ? `<div style="color:#999;">${addr.line2}</div>` : ''}
+            <div style="color:#999;">${addr?.city ?? ''}, ${addr?.state ?? ''} ${addr?.postal_code ?? ''}</div>
+          </div>
+        </div>`;
 
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e5e5e5;margin:0;padding:0;">
@@ -321,12 +379,11 @@ async function sendCustomerEmail(session: Stripe.Checkout.Session, lineItems: St
           <div style="font-size:40px;margin-bottom:16px;">🇺🇸</div>
           <h1 style="color:#fff;font-size:24px;font-weight:900;margin:0 0 12px;">Order confirmed, ${firstName}.</h1>
           <p style="color:#999;font-size:15px;line-height:1.6;margin:0;">
-            Your order is in the queue. Every cap is printed to order right here in the USA —
-            no inventory, no overseas factories, no compromises. We'll get yours on the printer as soon as possible.
+            ${heroText}
           </p>
         </div>
 
-        ${bundleNote}
+        ${fr ? '' : bundleNote}
 
         <!-- Order details -->
         <div style="background:#111;border:1px solid #222;border-radius:16px;overflow:hidden;margin-bottom:24px;">
@@ -344,7 +401,7 @@ async function sendCustomerEmail(session: Stripe.Checkout.Session, lineItems: St
                 <td style="padding:4px 0;text-align:right;color:#999;font-size:13px;">$${(shippingCents / 100).toFixed(2)}</td>
               </tr>` : `
               <tr>
-                <td style="padding:4px 0;color:#666;font-size:13px;">Shipping</td>
+                <td style="padding:4px 0;color:#666;font-size:13px;">${fr?.fulfillment === 'group' ? 'Group pickup' : 'Shipping'}</td>
                 <td style="padding:4px 0;text-align:right;color:#86efac;font-size:13px;font-weight:700;">FREE</td>
               </tr>`}
               ${taxCents > 0 ? `
@@ -361,15 +418,7 @@ async function sendCustomerEmail(session: Stripe.Checkout.Session, lineItems: St
         </div>
 
         <!-- Ship to -->
-        <div style="background:#111;border:1px solid #222;border-radius:16px;padding:20px;margin-bottom:24px;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#666;margin-bottom:12px;">Shipping To</div>
-          <div style="color:#e5e5e5;line-height:1.8;">
-            <div style="font-weight:600;">${shipping?.name ?? customer.name ?? ''}</div>
-            <div style="color:#999;">${addr?.line1 ?? ''}</div>
-            ${addr?.line2 ? `<div style="color:#999;">${addr.line2}</div>` : ''}
-            <div style="color:#999;">${addr?.city ?? ''}, ${addr?.state ?? ''} ${addr?.postal_code ?? ''}</div>
-          </div>
-        </div>
+        ${shipToBlock}
 
         <!-- What's next -->
         <div style="background:#111;border:1px solid #222;border-radius:16px;padding:20px;margin-bottom:32px;">
@@ -412,7 +461,7 @@ async function sendCustomerEmail(session: Stripe.Checkout.Session, lineItems: St
 
   await brevoSend(
     customer.email,
-    `Your 3DPress USA order is confirmed 🇺🇸`,
+    fr ? `Your ${fr.organization} fundraiser order is confirmed` : `Your 3DPress USA order is confirmed 🇺🇸`,
     html
   );
 }
